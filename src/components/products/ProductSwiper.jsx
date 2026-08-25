@@ -6,12 +6,17 @@ import 'swiper/css/pagination';
 // import required modules
 import { Pagination, Navigation } from 'swiper/modules';
 
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CardProduct from '../products/CardProduct';
-
+import {fetchHomeProducts} from '../../features/products/productThunk'
+import { useEffect } from 'react';
 export default function ProductSwiper() {
-  const { product } = useSelector((state) => state.product);
+  const dispatch = useDispatch()
+  const homeProducts = useSelector((state) => state.product.homeProducts);
 
+useEffect(()=>{
+  dispatch(fetchHomeProducts({limit:5}) )
+},[dispatch])
 
   return (
     <Swiper
@@ -37,11 +42,13 @@ export default function ProductSwiper() {
       modules={[Navigation, Pagination]}
       className="mySwiper"
     >
-      {product?.map((product, index) => (
-        <SwiperSlide key={index} className="mb-9">
-          <CardProduct product={product} />
-        </SwiperSlide>
-      )).splice(0,5)}
+      {homeProducts
+        ?.map((product, index) => (
+          <SwiperSlide key={index} className="mb-9">
+            <CardProduct product={product} />
+          </SwiperSlide>
+        ))
+        .splice(0, 5)}
     </Swiper>
   );
 }

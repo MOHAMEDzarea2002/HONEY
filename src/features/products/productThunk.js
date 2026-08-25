@@ -13,3 +13,16 @@ export const fetchProducts = createAsyncThunk(
     }
   }
 )
+export const fetchHomeProducts = createAsyncThunk(
+  "products/fetchHomeProducts",
+  async (limit,thunkAPI) => {
+    try{
+      const response = await getProducts({limit});
+
+      return response.products;
+    } catch (error){
+      console.log(thunkAPI.rejectWithValue(error))
+      return thunkAPI.rejectWithValue(error)
+    }
+  }
+);

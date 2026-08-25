@@ -1,9 +1,10 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchProducts } from './productThunk';
+import { fetchProducts, fetchHomeProducts } from './productThunk';
 
 
 const initialState = {
   // storage product
+  homeProducts:[],
   product: [],
   error: null,
   loading: false,
@@ -53,6 +54,15 @@ const productSlice = createSlice({
       state.loading = false;
       state.error = action.error;
       console.log(action.error)
+    }).addCase(fetchHomeProducts.pending ,(state)=>{
+      state.loading =  true
+    }).addCase(fetchHomeProducts.fulfilled ,(state , action)=>{
+      state.homeProducts = action.payload.products
+      state.loading = false
+    }).addCase(fetchHomeProducts.rejected ,(state , action)=>{
+      state.loading = false
+      state.error = action.error
+
     })
   }
 })

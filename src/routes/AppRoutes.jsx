@@ -6,23 +6,32 @@ import Category from '../pages/Category';
 import Footer from '../components/common/Footer';
 import Cart from '../components/cart/Cart';
 import Navbar from '../components/Header/Header';
+// components
+import Loading from '../components/common/Loading';
 // Hooks react
 import { useEffect } from 'react';
 // hooks redux
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 // Redux Thunk
 import { fetchProducts } from '../features/products/productThunk';
 import { fetchCategory } from '../features/category/categoryThunk';
 export default function AppRoutes() {
+  const { product, loading } = useSelector((state) => state.product);
+
   const dispatch = useDispatch();
-    const { product } = useDispatch((state) => state.product);
-    useEffect(() => {
-      if (product?.length >= 0) {
-        return;
-      }
-      dispatch(fetchProducts({ limit: 10 }));
-      dispatch(fetchCategory());
-    }, [dispatch, product]);
+
+  useEffect(() => {
+    if (product?.length > 0) {
+      return;
+    }
+    dispatch(fetchProducts({ limit: 10 }));
+    dispatch(fetchCategory());
+  }, [dispatch, product]);
+
+if (loading) {
+    return <Loading/>
+}
+
   return (
     <BrowserRouter>
       <Navbar />

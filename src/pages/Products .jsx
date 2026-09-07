@@ -24,10 +24,15 @@ const [searchParams] = useSearchParams();
 // get params Category
 const category = searchParams.get('category');
 
+  const { product } = useSelector((state) => state.product);
+
 useEffect(() => {
+  if (product?.length > 0) {
+    return;
+  }
   dispatch(fetchProducts({ limit: 10, category: category }));
-}, [dispatch, category]);
-const { product } = useSelector((state) => state?.product);
+}, [dispatch, product,category]);
+
   return (
     <div>
       <SectionBanner />

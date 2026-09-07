@@ -56,9 +56,11 @@ const productSlice = createSlice({
       console.log(action.error)
     }).addCase(fetchHomeProducts.pending ,(state)=>{
       state.loading =  true
+      state.error = null;
+
     }).addCase(fetchHomeProducts.fulfilled ,(state , action)=>{
-      state.homeProducts = action.payload.products
       state.loading = false
+      state.homeProducts = action.payload.products
     }).addCase(fetchHomeProducts.rejected ,(state , action)=>{
       state.loading = false
       state.error = action.error

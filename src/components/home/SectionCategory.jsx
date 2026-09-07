@@ -19,7 +19,7 @@ export default function SectionCategory() {
         </p>
       </div>
       <div className="grid grid-cols-2 md:grid-cols-4 flex-wrap gap-3  container py-10">
-        {category.map((item) => <CategoryCard Category={item} />).slice(0, 3)}
+        {category.map((item,index) => <CategoryCard key={index} Category={item} />).slice(0, 3)}
       </div>
 
       <LinkButton to={'category'} children={'اكتشف المنتجات'} />

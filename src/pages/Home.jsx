@@ -9,11 +9,10 @@ import Category from '../components/home/SectionCategory';
 import { useEffect } from 'react';
 
 export default function Home() {
+
   useEffect(() => {
     const id = window.location.hash.substring(1);
-
     if (!id) return;
-
     setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({
         behavior: 'smooth',

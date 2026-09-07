@@ -14,10 +14,12 @@ export default function ProductSwiper() {
   const dispatch = useDispatch()
   const homeProducts = useSelector((state) => state.product.homeProducts);
 
-useEffect(()=>{
-  dispatch(fetchHomeProducts({limit:5}) )
-},[dispatch])
-
+useEffect(() => {
+  if (homeProducts.length > 0) {
+    return;
+  }
+  dispatch(fetchHomeProducts({ limit: 5 }));
+}, [dispatch, homeProducts]);
   return (
     <Swiper
       spaceBetween={0}

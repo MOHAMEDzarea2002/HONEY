@@ -85,7 +85,7 @@ export default function Footer() {
               <span className=" text-lg mr-2 ml-2">
                 <FaPhoneAlt />
               </span>
-              01066498560
+              +20 10 92309835
             </li>
             <li className="flex items-center ">
               <span className="text-lg mr-2 ml-2">

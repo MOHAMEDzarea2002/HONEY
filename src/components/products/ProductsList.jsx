@@ -5,13 +5,19 @@ import CursorProducts from './CursorProducts';
 import { useSelector } from 'react-redux';
 // motion
 import {  motion } from 'motion/react';
+
+import LoadingComponent from '../common/LoadingComponent';
 // redux thunk
 
 export default function Products() {
+
+
   // get data from Slice
-  const { product } = useSelector((state) => state.product);
+  const { product, loading } = useSelector((state) => state.product);
 
-
+if (loading){
+  return <LoadingComponent />;
+}
   return (
     <div>
       <div className="products  flex flex-wrap justify-center gap-6 overflow-hidden ">
@@ -32,7 +38,7 @@ export default function Products() {
           );
         })}
       </div>
-<CursorProducts/>
+      <CursorProducts />
     </div>
   );
 }

@@ -16,7 +16,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchProducts } from '../features/products/productThunk';
 import { fetchCategory } from '../features/category/categoryThunk';
 export default function AppRoutes() {
-  const { product, loading } = useSelector((state) => state.product);
+  const { product, loadingHome } = useSelector((state) => state.product);
 
   const dispatch = useDispatch();
 
@@ -28,8 +28,8 @@ export default function AppRoutes() {
     dispatch(fetchCategory());
   }, [dispatch, product]);
 
-if (loading) {
-    return <Loading/>
+if (loadingHome) {
+  return <Loading />;
 }
 
   return (

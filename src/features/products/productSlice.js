@@ -5,6 +5,7 @@ import { fetchProducts, fetchHomeProducts } from './productThunk';
 const initialState = {
   // storage product
   homeProducts:[],
+  loadingHome:false,
   product: [],
   error: null,
   loading: false,
@@ -55,16 +56,15 @@ const productSlice = createSlice({
       state.error = action.error;
       console.log(action.error)
     }).addCase(fetchHomeProducts.pending ,(state)=>{
-      state.loading =  true
+      state.loadingHome =  true
       state.error = null;
 
     }).addCase(fetchHomeProducts.fulfilled ,(state , action)=>{
-      state.loading = false
+      state.loadingHome = false
       state.homeProducts = action.payload.products
     }).addCase(fetchHomeProducts.rejected ,(state , action)=>{
-      state.loading = false
+      state.loadingHome = false
       state.error = action.error
-
     })
   }
 })

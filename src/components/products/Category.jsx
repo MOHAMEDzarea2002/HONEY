@@ -17,7 +17,7 @@ export default function Category() {
   return (
     <RadioGroup
       aria-label="Density"
-      // defaultValue=""
+      defaultValue={category}
       className="w-fit my-4"
       onValueChange={(value) => dispatch(setCategory(value))}
     >
@@ -27,13 +27,17 @@ export default function Category() {
           className="flex items-center gap-3 cursor-pointer"
           onClick={() => handelCategory(prod.slug)}
         >
-          <RadioGroupItem className={' border-amber-950'} value={prod.slug} id={prod.slug} />
-          <Label htmlFor={prod.slug} className={'cursor-pointer'}>
+          <RadioGroupItem
+            className={' border-amber-950 '}
+            value={prod.name}
+            id={prod.slug}
+          />
+          <Label htmlFor={prod.name} className={'cursor-pointer'}>
             {prod.name}
           </Label>
         </div>
       ))}
-<ButtonResetFilter/>
+      <ButtonResetFilter />
     </RadioGroup>
   );
 }

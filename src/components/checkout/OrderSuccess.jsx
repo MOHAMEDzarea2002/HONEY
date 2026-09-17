@@ -15,7 +15,7 @@ export default function MessageDon() {
         </div>
         <div>
           <h2 className="text-amber-400">اكتمل الطلب</h2>
-          <p className="text-lg text-white">سيتم التواصل معك بعد إرسال الطلب لتأكيده</p>
+          <p className="text-lg text-black">سيتم التواصل معك بعد إرسال الطلب لتأكيده</p>
         </div>
       </div>
     </div>

@@ -27,18 +27,15 @@ const category = searchParams.get('category');
   const { product } = useSelector((state) => state.product);
 
 useEffect(() => {
-  if (product?.length > 0) {
-    return;
-  }
   dispatch(fetchProducts({ limit: 10, category: category }));
-}, [dispatch, product,category]);
+}, [dispatch, category]);
 
   return (
     <div>
       <SectionBanner />
       {/* container */}
       <div className="container mx-auto">
-        {/* Header Secrion */}
+        {/* Header Section */}
         <CommonSectionHeader
           locationPage="المتجر"
           title="تسوق منتجاتنا"
@@ -46,12 +43,13 @@ useEffect(() => {
           rating={`${product?.length} في الصفحة`}
         />
 
-        {/* filter */}
         <div className="grid md:grid-cols-[300px_minmax(900px,_1fr)]  overflow-hidden ">
+          {/* filter */}
           <div>
             <PriceSlider />
             <Category />
           </div>
+          {/* Show Products */}
           <Products />
         </div>
       </div>

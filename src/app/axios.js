@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL, // Replace with your backend API URL
+  baseURL: "https://honey-store-backend.vercel.app/api/", // production API (Vercel serverless)
   headers: {
     "Content-Type": "application/json",
   },

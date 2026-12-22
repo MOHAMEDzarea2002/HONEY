@@ -12,6 +12,8 @@ export default function MdShoppingCartCheckout({ isOpen, onClose, setOrderSucces
     address: '',
   });
 
+  const [errorMessage, setErrorMessage] = useState('');
+
   const { cartList } = useSelector((state) => state.cart);
 
   // HandleForm
@@ -24,20 +26,24 @@ export default function MdShoppingCartCheckout({ isOpen, onClose, setOrderSucces
 
   const handleOrderSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage('');
     try {
-      await createOrder({
+      const response = await createOrder({
         ...formData,
         product: cartList,
       });
       onClose();
       dispatch(emptyingCart());
       setFormData({ name: '', phone: '', address: '' });
-      setOrderSuccess(true);
+      setOrderSuccess(response.data);
       setTimeout(() => {
-        setOrderSuccess(false);
-      }, 3000);
+        setOrderSuccess(null);
+      }, 10000);
     } catch (err) {
       console.log(`Error Submit data to Firebase ${err}`);
+      setErrorMessage(
+        err?.response?.data?.message || 'تعذر إتمام الطلب، برجاء المحاولة مرة أخرى'
+      );
     }
   };
   // check isOpen false return null
@@ -100,6 +106,10 @@ export default function MdShoppingCartCheckout({ isOpen, onClose, setOrderSucces
             placeholder="المحافظة - المدينة - الشارع - رقم العقار"
             onChange={handleForm}
           />
+
+          {errorMessage && (
+            <p className="text-red-600 text-sm mt-3">{errorMessage}</p>
+          )}
 
           <button
             type="submit "

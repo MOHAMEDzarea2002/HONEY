@@ -1,7 +1,7 @@
 // Icon
 import { MdDone } from 'react-icons/md';
 
-export default function MessageDon() {
+export default function MessageDon({ order }) {
   return (
     <div className="text-2xl   fixed flex justify-center  h-full w-full left-0 top-0 backdrop-blur-sm">
       {/* Progress_message */}
@@ -16,6 +16,9 @@ export default function MessageDon() {
         <div>
           <h2 className="text-amber-400">اكتمل الطلب</h2>
           <p className="text-lg text-black">سيتم التواصل معك بعد إرسال الطلب لتأكيده</p>
+          {order?.orderNumber && (
+            <p className="text-lg text-black">رقم الطلب: {order.orderNumber}</p>
+          )}
         </div>
       </div>
     </div>

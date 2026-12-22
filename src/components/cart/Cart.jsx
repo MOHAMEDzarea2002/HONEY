@@ -20,7 +20,7 @@ export default function Cart() {
   // state
   const [isModalOpen, setIsModalOpen] = useState(false);
   //
-  const [orderSuccess, setOrderSuccess] = useState(false);
+  const [orderSuccess, setOrderSuccess] = useState(null);
 
   // context
   const { isCartOpen, setCartOpen   } =
@@ -147,7 +147,7 @@ export default function Cart() {
         />
       }
 
-      {orderSuccess && <OrderSuccess />}
+      {orderSuccess && <OrderSuccess order={orderSuccess} />}
     </div>
   );
 }
